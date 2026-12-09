@@ -1,0 +1,13 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+COPY backend/requirements.txt /app/backend/requirements.txt
+RUN pip install --no-cache-dir httpx pydantic python-dotenv numpy
+
+COPY services /app/services
+COPY data /app/data
+
+ENV PYTHONPATH=/app
+
+CMD ["python", "-m", "services.gps_simulator.runner"]

@@ -1,0 +1,15 @@
+{
+  "attribution": "\u00a9 OpenStreetMap contributors (ODbL)",
+  "acquired_at": "2026-12-06T07:13:29.226477+00:00",
+  "bbox": {
+    "south": 12.275,
+    "west": 76.585,
+    "north": 12.38,
+    "east": 76.685
+  },
+  "osm_bus_stops_found": 152,
+  "osm_major_ways_found": 470,
+  "routes_count": 3,
+  "curated_stops_count": 15,
+  "road_segments_count": 54
+}

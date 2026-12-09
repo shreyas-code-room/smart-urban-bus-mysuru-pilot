@@ -1,0 +1,40 @@
+# Stage A: Build React + Vite frontend without hardcoded localhost URLs
+FROM node:22-alpine AS frontend-builder
+
+WORKDIR /app/apps/web
+COPY apps/web/package.json apps/web/package-lock.json ./
+RUN npm ci
+
+COPY apps/web/ ./
+RUN npm run build
+
+# Stage B: Python FastAPI backend + integrated single-instance simulator + static SPA
+FROM python:3.13-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/backend:/app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    libgeos-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY backend/requirements.txt /app/backend/requirements.txt
+RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+
+COPY backend /app/backend
+COPY services /app/services
+COPY scripts /app/scripts
+COPY data /app/data
+COPY --from=frontend-builder /app/apps/web/dist /app/apps/web/dist
+
+WORKDIR /app/backend
+
+EXPOSE 8000
+
+# Single worker ensures exactly one integrated simulator loop; binds Render's $PORT
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-06T07:16:56.189709+00:00",
+  "dataset_source": "SYNTHETIC_MYSURU_PILOT_TRIPS",
+  "evaluation_period": "120 Synthetic Mysuru Corridor Trips (80/20 Time-Ordered Split)",
+  "trips_evaluated": 24,
+  "samples_evaluated": 96,
+  "features": [
+    "route_idx",
+    "segment_idx",
+    "distance_to_stop_m",
+    "current_speed_kmh",
+    "hour_of_day",
+    "day_of_week",
+    "hist_segment_time_s",
+    "traffic_state",
+    "dwell_time_s"
+  ],
+  "best_model_name": "Random Forest Regressor",
+  "best_mae_seconds": 19.15,
+  "best_medae_seconds": 11.18,
+  "best_rmse_seconds": 27.35,
+  "models": [
+    {
+      "model_name": "Linear Regression (Baseline)",
+      "mae_seconds": 45.43,
+      "medae_seconds": 37.13,
+      "rmse_seconds": 55.61
+    },
+    {
+      "model_name": "Random Forest Regressor",
+      "mae_seconds": 19.15,
+      "medae_seconds": 11.18,
+      "rmse_seconds": 27.35
+    },
+    {
+      "model_name": "XGBoost Regressor",
+      "mae_seconds": 20.64,
+      "medae_seconds": 14.23,
+      "rmse_seconds": 29.42
+    }
+  ]
+}

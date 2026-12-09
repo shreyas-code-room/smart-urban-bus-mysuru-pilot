@@ -1,0 +1,152 @@
+[
+  {
+    "stop_code": "MYS-MYSURU",
+    "stop_name": "Mysuru City Bus Stand",
+    "latitude": 12.308138,
+    "longitude": 76.653055,
+    "landmark": "KSRTC City Bus Stand",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-FOUNTA",
+    "stop_name": "Fountain Circle / Irwin Rd",
+    "latitude": 12.315576,
+    "longitude": 76.657377,
+    "landmark": "Fountain Circle",
+    "source_type": "OSM",
+    "verification_status": "VERIFIED_OSM_NODE_13426378798",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-BANNIM",
+    "stop_name": "Bannimantap",
+    "latitude": 12.325543,
+    "longitude": 76.655807,
+    "landmark": "Bannimantap Bus Depot Area",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-METAGA",
+    "stop_name": "Metagalli Junction",
+    "latitude": 12.341852,
+    "longitude": 76.637245,
+    "landmark": "KRS Road Metagalli",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-HEBBAL",
+    "stop_name": "Hebbal Circle",
+    "latitude": 12.349825,
+    "longitude": 76.624994,
+    "landmark": "Hebbal Layout",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-KRCIRC",
+    "stop_name": "K.R. Circle",
+    "latitude": 12.308143,
+    "longitude": 76.651798,
+    "landmark": "Krishnaraja Circle",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-DCOFFI",
+    "stop_name": "DC Office / Crawford Hall",
+    "latitude": 12.308894,
+    "longitude": 76.640952,
+    "landmark": "Mysuru DC Office",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-PADUVA",
+    "stop_name": "Paduvarahalli (Hunsur Rd)",
+    "latitude": 12.316808,
+    "longitude": 76.629502,
+    "landmark": "Hunsur Road",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-VIJAYA",
+    "stop_name": "Vijayanagar Water Tank",
+    "latitude": 12.329238,
+    "longitude": 76.613561,
+    "landmark": "Vijayanagar Water Tank Junction",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-VIJ2",
+    "stop_name": "Vijayanagar 2nd Stage",
+    "latitude": 12.328078,
+    "longitude": 76.610633,
+    "landmark": "Vijayanagar Bus Terminus Area",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-MYS2",
+    "stop_name": "Mysuru Railway Station",
+    "latitude": 12.312956,
+    "longitude": 76.646344,
+    "landmark": "Mysuru Junction",
+    "source_type": "OSM",
+    "verification_status": "VERIFIED_OSM_NODE_5080844240",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-VONTIK",
+    "stop_name": "Vontikoppal / KRS Rd",
+    "latitude": 12.323909,
+    "longitude": 76.633394,
+    "landmark": "Vontikoppal Temple Junction",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-PKTBSA",
+    "stop_name": "PKTB Sanatorium / KRS Rd",
+    "latitude": 12.341029,
+    "longitude": 76.627155,
+    "landmark": "KRS Road Corridor",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-HEB2",
+    "stop_name": "Hebbal Industrial Estate",
+    "latitude": 12.356547,
+    "longitude": 76.611773,
+    "landmark": "Hebbal Industrial Area",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  },
+  {
+    "stop_code": "MYS-INFOSY",
+    "stop_name": "Infosys Campus Mysuru",
+    "latitude": 12.363214,
+    "longitude": 76.598564,
+    "landmark": "Infosys Global Education Center",
+    "source_type": "MANUAL_DEMO_DATA",
+    "verification_status": "CURATED_OSRM_ROAD_ANCHOR",
+    "is_active": true
+  }
+]

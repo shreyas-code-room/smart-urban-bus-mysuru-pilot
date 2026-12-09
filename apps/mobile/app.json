@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Smart Urban Bus Mysuru",
+    "slug": "smart-urban-bus-mysuru",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "smarturbanbus",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#0F2544",
+      "resizeMode": "contain"
+    },
+    "android": {
+      "package": "in.mysuru.smarturbanbus",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F2544"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.mysuru.smarturbanbus"
+    },
+    "plugins": [
+      "expo-location",
+      "expo-notifications"
+    ]
+  }
+}

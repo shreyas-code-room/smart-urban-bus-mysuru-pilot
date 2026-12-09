@@ -1,0 +1,48 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+firebase-service-account.json
+*serviceAccountKey*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Web / Mobile
+node_modules/
+apps/web/dist/
+apps/web/.vite/
+apps/mobile/.expo/
+apps/mobile/dist/
+apps/mobile/android/
+apps/mobile/ios/
+*.tsbuildinfo
+
+# Local SQLite / Logs / OSM Temp
+*.db
+*.sqlite
+*.sqlite3
+data/osm/*.osm.pbf
+data/osm/*.osrm*
+logs/
+*.log
+*.zip
+scripts/.host_pids.json
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
