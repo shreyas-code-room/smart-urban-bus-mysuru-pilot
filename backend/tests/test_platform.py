@@ -581,3 +581,24 @@ def test_adas_v2i_ev_control_centre_and_integrated_scenario():
     assert cc.status_code == 200
     assert cc.json()["active_adas_alerts"] >= 1
     assert len(client.get("/api/control-centre/events").json()) >= 1
+
+
+def test_public_dashboard_endpoints_and_admin_protection():
+    # All /api/public/* GET endpoints must work without Authorization headers
+    for ep in [
+        "/api/public/overview",
+        "/api/public/buses",
+        "/api/public/routes",
+        "/api/public/stops",
+        "/api/public/traffic/events",
+        "/api/public/eta",
+        "/api/public/ev/status",
+        "/api/public/v2i/junctions",
+        "/api/public/adas/events",
+    ]:
+        r = client.get(ep)
+        assert r.status_code == 200, f"{ep} returned {r.status_code}"
+
+    # Admin write operations remain protected
+    assert client.post("/api/admin/buses", json={}).status_code == 401
+    assert client.post("/api/admin/traffic-events", json={}).status_code == 401

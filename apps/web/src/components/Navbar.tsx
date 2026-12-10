@@ -4,10 +4,12 @@ import { Bus, LogOut, Menu, Radio, ShieldCheck, X } from 'lucide-react';
 import { useAuth } from '../stores/authStore';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Live Map' },
+  { to: '/', label: 'Live Dashboard' },
   { to: '/routes', label: 'Routes & ETA' },
   { to: '/control-centre', label: 'Control Centre' },
   { to: '/demo', label: 'Traffic & Demo' },
+  { to: '/overview', label: 'Overview' },
+  { to: '/about', label: 'About Pilot' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -48,18 +50,20 @@ export const Navbar: React.FC = () => {
               {item.label}
             </NavLink>
           ))}
-          <NavLink
-            to="/operator"
-            className={({ isActive }) =>
-              `px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
-                isActive
-                  ? 'bg-teal-500/20 text-teal-300 border border-teal-400/30'
-                  : 'text-slate-300 hover:bg-navy-800 hover:text-white border border-transparent'
-              }`
-            }
-          >
-            Operator
-          </NavLink>
+          {user && (user.role === 'admin' || user.role === 'operator') && (
+            <NavLink
+              to="/admin"
+              className={({ isActive }) =>
+                `px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all ${
+                  isActive
+                    ? 'bg-teal-500/20 text-teal-300 border border-teal-400/30'
+                    : 'text-slate-300 hover:bg-navy-800 hover:text-white border border-transparent'
+                }`
+              }
+            >
+              Admin
+            </NavLink>
+          )}
         </nav>
 
         <div className="hidden md:flex items-center gap-3 shrink-0">
@@ -85,10 +89,10 @@ export const Navbar: React.FC = () => {
             </div>
           ) : (
             <Link
-              to="/login"
+              to="/admin/login"
               className="px-4 py-2 rounded-xl bg-white text-navy-900 hover:bg-slate-100 text-xs font-bold whitespace-nowrap shadow-sm transition-colors"
             >
-              Sign In
+              Admin Login
             </Link>
           )}
         </div>
@@ -104,7 +108,12 @@ export const Navbar: React.FC = () => {
 
       {open && (
         <div className="md:hidden border-t border-navy-800 bg-navy-950 px-4 py-3 space-y-1.5">
-          {[...NAV_ITEMS, { to: '/operator', label: 'Operator' }].map((item) => (
+          {[
+            ...NAV_ITEMS,
+            ...(user && (user.role === 'admin' || user.role === 'operator')
+              ? [{ to: '/admin', label: 'Admin' }]
+              : []),
+          ].map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -132,11 +141,11 @@ export const Navbar: React.FC = () => {
               </button>
             ) : (
               <Link
-                to="/login"
+                to="/admin/login"
                 onClick={() => setOpen(false)}
                 className="block w-full px-3.5 py-2 rounded-lg bg-white text-navy-900 text-sm font-bold text-center"
               >
-                Sign In
+                Admin Login
               </Link>
             )}
           </div>

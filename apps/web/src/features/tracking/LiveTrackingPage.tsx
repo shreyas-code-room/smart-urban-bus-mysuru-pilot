@@ -2,14 +2,21 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
+  BatteryCharging,
   Bell,
   Bus as BusIcon,
   Clock,
+  Download,
   MapPin,
+  Play,
+  QrCode,
   RefreshCw,
   Search,
+  ShieldAlert,
+  TrafficCone,
   Wifi,
   WifiOff,
+  X,
 } from 'lucide-react';
 import { api } from '../../services/api';
 import { useAuth } from '../../stores/authStore';
@@ -25,6 +32,14 @@ export const LiveTrackingPage: React.FC = () => {
   const [stops, setStops] = useState<BusStop[]>([]);
   const [trafficEvents, setTrafficEvents] = useState<TrafficEvent[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [publicOverview, setPublicOverview] = useState<any>(null);
+  const [publicEta, setPublicEta] = useState<any[]>([]);
+  const [publicEv, setPublicEv] = useState<any>(null);
+  const [publicV2I, setPublicV2I] = useState<any>(null);
+  const [publicAdas, setPublicAdas] = useState<any[]>([]);
+  const [publicTab, setPublicTab] = useState<'eta' | 'ev' | 'v2i' | 'adas'>('eta');
+  const [showQr, setShowQr] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const [selectedRouteCode, setSelectedRouteCode] = useState<string>('');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedBusCode, setSelectedBusCode] = useState<string | null>(null);
@@ -48,6 +63,19 @@ export const LiveTrackingPage: React.FC = () => {
       setStops(s);
       setTrafficEvents(t);
       setLastLiveSync(new Date().toLocaleTimeString());
+      Promise.all([
+        api.getPublicOverview?.().catch(() => null),
+        api.getPublicEta?.().catch(() => []),
+        api.getPublicEvStatus?.().catch(() => null),
+        api.getPublicV2IJunctions?.().catch(() => null),
+        api.getPublicAdasEvents?.().catch(() => []),
+      ]).then(([ov, etaList, ev, v2i, adas]) => {
+        if (ov) setPublicOverview(ov);
+        if (Array.isArray(etaList)) setPublicEta(etaList);
+        if (ev) setPublicEv(ev);
+        if (v2i) setPublicV2I(v2i);
+        if (Array.isArray(adas)) setPublicAdas(adas);
+      });
     } catch (err: any) {
       setError(err.message || 'Unable to reach backend API on port 8000.');
     } finally {
@@ -197,10 +225,10 @@ export const LiveTrackingPage: React.FC = () => {
                   Control Centre
                 </Link>
                 <Link
-                  to="/operator"
+                  to="/admin"
                   className="px-3 py-1.5 rounded-xl bg-white text-navy-900 hover:bg-slate-100 text-xs font-semibold"
                 >
-                  Operator Console
+                  Admin Panel
                 </Link>
               </>
             )}
@@ -240,6 +268,24 @@ export const LiveTrackingPage: React.FC = () => {
                 </span>
               )}
             </span>
+
+            <button
+              type="button"
+              onClick={() => setShowVideo(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-xs font-semibold text-white transition-colors"
+            >
+              <Play className="w-3.5 h-3.5" />
+              Demo Video
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowQr(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-xs font-semibold text-white transition-colors"
+            >
+              <QrCode className="w-3.5 h-3.5 text-teal-400" />
+              QR Code
+            </button>
 
             <button
               onClick={loadSnapshot}
@@ -576,6 +622,277 @@ export const LiveTrackingPage: React.FC = () => {
           )}
         </aside>
       </div>
+
+      {/* Public Summary KPIs (No Login Required) */}
+      {publicOverview && (
+        <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          {[
+            {
+              label: 'Fleet Active / Total',
+              value: `${publicOverview.active_buses} / ${publicOverview.total_buses}`,
+              icon: BusIcon,
+            },
+            {
+              label: 'Delayed / Stale',
+              value: `${publicOverview.delayed_buses} / ${publicOverview.stale_buses}`,
+              icon: Clock,
+            },
+            {
+              label: 'Traffic Incidents',
+              value: publicOverview.active_traffic_incidents,
+              icon: AlertTriangle,
+            },
+            {
+              label: 'ADAS Alerts',
+              value: publicOverview.active_adas_alerts,
+              icon: ShieldAlert,
+            },
+            {
+              label: 'V2I Approved / Req',
+              value: `${publicOverview.v2i_approved} / ${publicOverview.v2i_priority_requests}`,
+              icon: TrafficCone,
+            },
+            {
+              label: 'Avg EV Battery',
+              value: `${publicOverview.avg_battery_pct}%`,
+              icon: BatteryCharging,
+            },
+          ].map((k) => {
+            const Icon = k.icon;
+            return (
+              <div
+                key={k.label}
+                className="bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-sm flex items-center justify-between gap-2"
+              >
+                <div>
+                  <div className="text-[11px] font-semibold text-slate-500">{k.label}</div>
+                  <div className="font-display text-lg font-bold text-navy-900 tabular-nums mt-0.5">
+                    {k.value}
+                  </div>
+                </div>
+                <Icon className="w-4 h-4 text-teal-600 shrink-0" />
+              </div>
+            );
+          })}
+        </section>
+      )}
+
+      {/* Public Smart Corridor Snapshots (ETA, EV, V2I, ADAS) */}
+      <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 className="font-display text-base font-bold text-navy-900">
+              Public Smart Corridor Telemetry &amp; Infrastructure
+            </h2>
+            <p className="text-xs text-slate-500">
+              Open read-only view for passengers &amp; visitors • Simulated pilot data clearly labeled
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ['eta', 'Upcoming ETAs'],
+                ['ev', 'EV Monitoring'],
+                ['v2i', 'V2I Junctions'],
+                ['adas', 'ADAS & Traffic'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setPublicTab(id)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+                  publicTab === id
+                    ? 'bg-navy-900 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {publicTab === 'eta' && (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {publicEta.length === 0 ? (
+              <div className="text-xs text-slate-500 py-4 col-span-full">
+                No upcoming stop ETA predictions available yet.
+              </div>
+            ) : (
+              publicEta.slice(0, 6).map((item, idx) => (
+                <div
+                  key={`${item.bus_code}-${item.stop_code}-${idx}`}
+                  className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2"
+                >
+                  <div>
+                    <div className="text-xs font-bold text-navy-900">
+                      {item.bus_code} → {item.stop_name}
+                    </div>
+                    <div className="text-[11px] text-slate-500">
+                      Route {item.route_code || '—'} • Delay {Math.round(item.delay_seconds / 60)}m
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 text-xs font-bold tabular-nums">
+                    {Math.max(1, Math.round(item.eta_seconds / 60))} min
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+
+        {publicTab === 'ev' && (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {(publicEv?.batteries || []).length === 0 ? (
+              <div className="text-xs text-slate-500 py-4 col-span-full">
+                No EV battery telemetry available yet.
+              </div>
+            ) : (
+              (publicEv?.batteries || []).map((b: any) => (
+                <div
+                  key={b.bus_code}
+                  className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2"
+                >
+                  <div>
+                    <div className="text-xs font-bold text-navy-900">{b.bus_code}</div>
+                    <div className="text-[11px] text-slate-500">
+                      Range ~{Math.round(b.estimated_range_km)} km • {b.charging_status}
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold tabular-nums">
+                    {Math.round(b.battery_pct)}%
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+
+        {publicTab === 'v2i' && (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {(publicV2I?.junctions || []).length === 0 ? (
+              <div className="text-xs text-slate-500 py-4 col-span-full">
+                No V2I junction telemetry available yet.
+              </div>
+            ) : (
+              (publicV2I?.junctions || []).map((j: any) => (
+                <div
+                  key={j.junction_code}
+                  className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1"
+                >
+                  <div className="text-xs font-bold text-navy-900">{j.junction_name}</div>
+                  <div className="text-[11px] text-slate-500">
+                    {j.rsu_code} • Signal: <span className="font-semibold text-navy-900">{j.signal_phase}</span>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+
+        {publicTab === 'adas' && (
+          <div className="grid sm:grid-cols-2 gap-3">
+            {publicAdas.length === 0 && trafficEvents.length === 0 ? (
+              <div className="text-xs text-slate-500 py-4 col-span-full">
+                No active ADAS or traffic events.
+              </div>
+            ) : (
+              <>
+                {publicAdas.slice(0, 4).map((e: any) => (
+                  <div
+                    key={e.id}
+                    className="p-3 rounded-xl bg-rose-50 border border-rose-100 text-xs space-y-0.5"
+                  >
+                    <div className="font-bold text-rose-900">
+                      [{e.severity}] {e.event_label} ({e.bus_code})
+                    </div>
+                    <div className="text-[11px] text-rose-700">{e.message}</div>
+                  </div>
+                ))}
+                {trafficEvents.slice(0, 4).map((te) => (
+                  <div
+                    key={te.id}
+                    className="p-3 rounded-xl bg-amber-50 border border-amber-100 text-xs space-y-0.5"
+                  >
+                    <div className="font-bold text-amber-900">
+                      Traffic [{te.severity}] • {te.road_name || te.id}
+                    </div>
+                    <div className="text-[11px] text-amber-800">{te.notes || 'Simulated traffic incident'}</div>
+                  </div>
+                ))}
+              </>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* Demo Video Modal */}
+      {showVideo && (
+        <div className="fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 max-w-4xl w-full shadow-2xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-display font-bold text-base text-navy-900">
+                Smart Urban Bus – Mysuru Pilot Demo Video
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowVideo(false)}
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
+                aria-label="Close Video Modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <video
+              controls
+              autoPlay
+              playsInline
+              src="/demo-video.mp4"
+              className="w-full rounded-xl bg-navy-950 aspect-video"
+            >
+              Your browser does not support HTML5 video playback.
+            </video>
+          </div>
+        </div>
+      )}
+
+      {/* Public Website QR Code Modal */}
+      {showQr && (
+        <div className="fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 max-w-sm w-full shadow-xl space-y-4 text-center">
+            <div className="flex items-center justify-between">
+              <h3 className="font-display font-bold text-base text-navy-900">
+                Scan to Open Public Dashboard
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowQr(false)}
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
+                aria-label="Close QR Modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <img
+              src="/smart-urban-bus-qr.png"
+              alt="QR Code for https://smart-urban-bus-mysuru-pilot.onrender.com/"
+              className="w-56 h-56 mx-auto rounded-xl border border-slate-200 p-2 bg-white"
+            />
+            <p className="text-xs text-slate-600 break-all">
+              https://smart-urban-bus-mysuru-pilot.onrender.com/
+            </p>
+            <a
+              href="/smart-urban-bus-qr.png"
+              download="smart-urban-bus-mysuru-qr.png"
+              className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              Download High-Res PNG
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

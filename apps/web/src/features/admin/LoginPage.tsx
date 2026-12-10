@@ -18,9 +18,9 @@ export const LoginPage: React.FC = () => {
     try {
       const user = await login(email, password);
       if (user.role === 'admin' || user.role === 'operator') {
-        navigate('/operator');
+        navigate('/admin');
       } else {
-        navigate('/tracking');
+        navigate('/');
       }
     } catch (err: any) {
       setError(err.message || 'Login failed');
@@ -37,10 +37,10 @@ export const LoginPage: React.FC = () => {
             <Lock className="w-5 h-5" />
           </div>
           <h1 className="font-display text-2xl font-bold text-navy-900">
-            Operator & Admin Sign In
+            Administrator Sign In
           </h1>
           <p className="text-xs text-slate-500">
-            Role-based access control for Mysuru Smart Urban Bus operations.
+            Protected administrator access for Mysuru Smart Urban Bus operations. Public monitoring requires no login.
           </p>
         </div>
 

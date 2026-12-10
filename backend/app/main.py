@@ -4,7 +4,7 @@ import os
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import analytics, auth, buses, eta, notifications, routes, simulation, subsystems, traffic
+from app.api import analytics, auth, buses, eta, notifications, public, routes, simulation, subsystems, traffic
 from app.core.config import get_settings
 from app.core.logging_config import setup_logging
 from app.services.simulation_manager import sim_manager
@@ -42,6 +42,7 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(public.router)
 app.include_router(buses.router)
 app.include_router(routes.router)
 app.include_router(traffic.router)

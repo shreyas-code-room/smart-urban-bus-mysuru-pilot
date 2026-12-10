@@ -144,6 +144,43 @@ describe('Smart Urban Bus Web Platform', () => {
               }),
           });
         }
+        if (url.includes('/api/public/overview')) {
+          return Promise.resolve({
+            ok: true,
+            status: 200,
+            json: () =>
+              Promise.resolve({
+                total_buses: 5,
+                active_buses: 5,
+                inactive_buses: 0,
+                delayed_buses: 0,
+                stale_buses: 0,
+                active_traffic_incidents: 0,
+                active_adas_alerts: 1,
+                v2i_priority_requests: 2,
+                v2i_approved: 2,
+                active_ev_sessions: 0,
+                avg_battery_pct: 76.5,
+              }),
+          });
+        }
+        if (url.includes('/api/public/eta') || url.includes('/api/public/adas/events')) {
+          return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve([]) });
+        }
+        if (url.includes('/api/public/ev/status')) {
+          return Promise.resolve({
+            ok: true,
+            status: 200,
+            json: () => Promise.resolve({ batteries: [], charging_zones: [], recent_sessions: [] }),
+          });
+        }
+        if (url.includes('/api/public/v2i/junctions')) {
+          return Promise.resolve({
+            ok: true,
+            status: 200,
+            json: () => Promise.resolve({ junctions: [], recent_requests: [] }),
+          });
+        }
         if (
           url.includes('/api/control-centre/events') ||
           url.includes('/api/adas/events') ||
@@ -224,6 +261,28 @@ describe('Smart Urban Bus Web Platform', () => {
     expect(screen.getByText(/Central Intelligent Transport Control Centre/i)).toBeInTheDocument();
     await waitFor(() => {
       expect(screen.getByText(/76.5%/i)).toBeInTheDocument();
+    });
+  });
+
+  it('opens /dashboard publicly without login and protects /admin via /admin/login', async () => {
+    render(
+      <AuthProvider>
+        <MemoryRouter initialEntries={['/dashboard']}>
+          <AppRoutes />
+        </MemoryRouter>
+      </AuthProvider>
+    );
+    expect(screen.getByText(/Public Smart Corridor Telemetry/i)).toBeInTheDocument();
+
+    render(
+      <AuthProvider>
+        <MemoryRouter initialEntries={['/admin']}>
+          <AppRoutes />
+        </MemoryRouter>
+      </AuthProvider>
+    );
+    await waitFor(() => {
+      expect(screen.getByText(/Administrator Sign In/i)).toBeInTheDocument();
     });
   });
 });

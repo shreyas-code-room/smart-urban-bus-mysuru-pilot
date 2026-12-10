@@ -94,7 +94,7 @@ export const OperatorDashboardPage: React.FC = () => {
     return <div className="p-12 text-center text-sm text-slate-500">Checking credentials...</div>;
   }
   if (!user || (user.role !== 'admin' && user.role !== 'operator')) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/admin/login" replace />;
   }
 
   const handleAddBus = async (e: React.FormEvent) => {

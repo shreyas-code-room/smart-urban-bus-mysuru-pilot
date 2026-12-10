@@ -33,7 +33,7 @@ async function request<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const token = getToken();
+  const token = path.startsWith('/api/public/') ? null : getToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...(options.headers as Record<string, string> | undefined),
@@ -272,4 +272,13 @@ export const api = {
   getAdminOverview: () => request<any>('/api/admin/analytics/overview'),
   getAdminRouteAnalytics: () => request<any[]>('/api/admin/analytics/routes'),
   getDataSources: () => request<any>('/api/admin/data-sources'),
+
+  getPublicOverview: () => request<any>('/api/public/overview'),
+  getPublicEta: (busCode?: string) =>
+    request<any[]>(
+      `/api/public/eta${busCode ? `?bus_code=${encodeURIComponent(busCode)}` : ''}`
+    ),
+  getPublicEvStatus: () => request<any>('/api/public/ev/status'),
+  getPublicV2IJunctions: () => request<any>('/api/public/v2i/junctions'),
+  getPublicAdasEvents: () => request<any[]>('/api/public/adas/events'),
 };

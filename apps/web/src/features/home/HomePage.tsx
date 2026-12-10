@@ -186,6 +186,40 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Platform Demonstration Video */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-teal-600">
+                Conference &amp; Client Walkthrough
+              </div>
+              <h2 className="font-display text-2xl font-bold text-navy-900 mt-1">
+                Smart Urban Bus – Mysuru Pilot Demo Video
+              </h2>
+            </div>
+            <a
+              href="/demo-video.mp4"
+              download="Smart_Urban_Bus_Mysuru_Pilot_Demo_v03.mp4"
+              className="text-xs font-bold text-teal-700 hover:text-teal-800 underline"
+            >
+              Download MP4
+            </a>
+          </div>
+          <div className="rounded-2xl overflow-hidden bg-navy-950 border border-slate-200 shadow-inner">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              src="/demo-video.mp4"
+              className="w-full max-h-[520px] aspect-video"
+            >
+              Your browser does not support HTML5 video playback.
+            </video>
+          </div>
+        </div>
+      </section>
+
       {/* Core Platform Capabilities */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="max-w-2xl space-y-2">

@@ -18,13 +18,17 @@ export const AppRoutes: React.FC = () => (
     <main className="flex-1">
       <Routes>
         <Route path="/" element={<LiveTrackingPage />} />
+        <Route path="/dashboard" element={<LiveTrackingPage />} />
         <Route path="/tracking" element={<LiveTrackingPage />} />
         <Route path="/routes" element={<RoutesEtaPage />} />
         <Route path="/prediction" element={<RoutesEtaPage />} />
         <Route path="/demo" element={<TrafficDemoPage />} />
         <Route path="/traffic" element={<TrafficDemoPage />} />
         <Route path="/control-centre" element={<ControlCentrePage />} />
+        <Route path="/admin" element={<OperatorDashboardPage />} />
+        <Route path="/admin/*" element={<OperatorDashboardPage />} />
         <Route path="/operator" element={<OperatorDashboardPage />} />
+        <Route path="/admin/login" element={<LoginPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/overview" element={<HomePage />} />
         <Route path="/technology" element={<TechnologyPage />} />

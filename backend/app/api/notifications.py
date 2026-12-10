@@ -43,7 +43,9 @@ def list_notifications(
         stmt = stmt.where(Notification.route_id == route_id)
     if bus_id:
         stmt = stmt.where(Notification.bus_id == bus_id)
-    if current_user and current_user.role == "passenger":
+    if current_user is None:
+        stmt = stmt.where(Notification.user_id.is_(None))
+    elif current_user.role == "passenger":
         stmt = stmt.where((Notification.user_id == current_user.id) | (Notification.user_id.is_(None)))
     rows = db.scalars(stmt).all()
     return [NotificationOut.model_validate(r) for r in rows]
